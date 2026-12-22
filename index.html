@@ -1,0 +1,347 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FD Rate Calculator</title>
+
+<style>
+
+/* BASIC RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ANIMATED BACKGROUND */
+body {
+    background: linear-gradient(
+        -45deg,
+        #f7edc2,
+        #f5c6aa,
+        #c2e9fb,
+        #e8d5ff
+    );
+
+    background-size: 400% 400%;
+    animation: gradientMove 10s ease infinite;
+
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* BACKGROUND ANIMATION */
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* CALCULATOR CARD */
+#wrapper {
+    background: rgba(32, 32, 42, 0.95);
+
+    width: 355px;
+    padding: 40px 25px;
+    border-radius: 18px;
+
+    text-align: center;
+
+    border: 1px solid rgba(255,255,255,0.2);
+
+    box-shadow:
+        0 20px 50px rgba(0,0,0,0.3),
+        inset 0 1px 5px rgba(255,255,255,0.1);
+
+    animation: cardEntry 1s ease-out;
+
+    transition: transform 0.4s ease,
+                box-shadow 0.4s ease;
+}
+
+/* CARD HOVER EFFECT */
+#wrapper:hover {
+    transform: translateY(-8px) scale(1.02);
+
+    box-shadow:
+        0 30px 65px rgba(0,0,0,0.4),
+        0 0 25px rgba(255,235,170,0.2);
+}
+
+/* CARD ENTRY */
+@keyframes cardEntry {
+    from {
+        opacity: 0;
+        transform: translateY(50px) scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* HEADING */
+h2 {
+    color: #fff0b0;
+    margin-bottom: 35px;
+    font-size: 24px;
+
+    text-shadow: 0 0 12px rgba(255,235,170,0.4);
+
+    animation: headingGlow 3s infinite alternate;
+}
+
+@keyframes headingGlow {
+    from {
+        text-shadow: 0 0 5px #ffebaa;
+    }
+
+    to {
+        text-shadow:
+            0 0 15px #ffebaa,
+            0 0 25px #ffcc55;
+    }
+}
+
+/* INPUT BOX */
+.inputdiv {
+    margin-bottom: 18px;
+}
+
+/* INPUT DESIGN */
+input {
+    width: 100%;
+    padding: 13px;
+
+    border: 2px solid #ccc;
+    border-radius: 8px;
+
+    font-size: 14px;
+    outline: none;
+
+    background: #f9f9f9;
+    color: #20202a;
+
+    transition: all 0.3s ease;
+}
+
+/* INPUT HOVER */
+input:hover {
+    border-color: #ffebaa;
+    transform: scale(1.02);
+}
+
+/* INPUT FOCUS */
+input:focus {
+    border-color: #ffebaa;
+
+    background: white;
+
+    box-shadow:
+        0 0 8px #ffebaa,
+        0 0 18px rgba(255,235,170,0.4);
+
+    transform: scale(1.04);
+}
+
+/* BUTTON */
+button {
+    background: linear-gradient(
+        135deg,
+        #ffebaa,
+        #ffc857
+    );
+
+    color: #20202a;
+
+    padding: 12px 30px;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 15px rgba(255,200,87,0.3);
+
+    transition: all 0.3s ease;
+
+    position: relative;
+    overflow: hidden;
+}
+
+/* BUTTON HOVER */
+button:hover {
+    transform: translateY(-4px) scale(1.07);
+
+    background: linear-gradient(
+        135deg,
+        white,
+        #ffebaa
+    );
+
+    box-shadow:
+        0 10px 25px rgba(255,235,170,0.5);
+}
+
+/* BUTTON CLICK */
+button:active {
+    transform: scale(0.94);
+}
+
+/* RESULT */
+#result {
+    color: white;
+    margin-top: 25px;
+    line-height: 2;
+    font-size: 16px;
+
+    padding: 10px;
+
+    border-radius: 8px;
+
+    transition: all 0.4s ease;
+}
+
+/* RESULT APPEAR ANIMATION */
+#result:not(:empty) {
+    animation: resultShow 0.6s ease;
+}
+
+@keyframes resultShow {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 400px) {
+
+    #wrapper {
+        width: 90%;
+        padding: 35px 20px;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+
+}
+
+/* ANIMATION ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="wrapper">
+
+    <h2>FD Rate Calculator</h2>
+
+    <div class="inputdiv">
+        <input
+            type="number"
+            id="amount"
+            placeholder="Enter Amount"
+            min="1"
+        >
+    </div>
+
+    <div class="inputdiv">
+        <input
+            type="number"
+            id="input"
+            placeholder="Tenure Months"
+            min="1"
+        >
+    </div>
+
+    <button type="button" onclick="fdRate()">
+        Calculate
+    </button>
+
+    <div id="result"></div>
+
+</div>
+
+<script>
+
+function fdRate() {
+
+    const amount = Number(
+        document.getElementById("amount").value
+    );
+
+    const months = Number(
+        document.getElementById("input").value
+    );
+
+    let rate;
+
+    if (
+        amount <= 0 ||
+        !Number.isFinite(amount) ||
+        months <= 0 ||
+        !Number.isInteger(months)
+    ) {
+
+        document.getElementById("result").innerHTML =
+            "Enter valid Amount and Months";
+
+        return;
+    }
+
+    if (months < 6) {
+        rate = 5;
+    }
+    else if (months <= 12) {
+        rate = 6;
+    }
+    else if (months <= 24) {
+        rate = 6.5;
+    }
+    else {
+        rate = 7;
+    }
+
+    const interest =
+        (amount * rate * months) / (100 * 12);
+
+    const total = amount + interest;
+
+    document.getElementById("result").innerHTML =
+
+        "Amount: ₹" + amount.toFixed(2) +
+        "<br>Tenure: " + months + " Months" +
+        "<br>Interest Rate: " + rate + "%" +
+        "<br>Interest Amount: ₹" + interest.toFixed(2) +
+        "<br>Total Amount: ₹" + total.toFixed(2);
+
+}
+
+</script>
+
+</body>
+</html>
